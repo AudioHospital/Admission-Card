@@ -4,30 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Admission Card · Audio Hospital</title>
+<meta name="description" content="Drop in a track and get a moving X-ray card of it. Everything runs on your device.">
 <meta name="theme-color" content="#04080b">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AH Card">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><img src="icon-192.png" alt="" width="44" height="44"><div><h1>Admission Card</h1><p>Audio Hospital · your track, X-rayed</p></div></header>
-<main>
-  <section id="stage"><canvas id="card" width="1080" height="1350" aria-label="X-ray card of your track"></canvas></section>
-  <section id="desk">
-    <label class="drop" id="drop"><input type="file" id="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a"><b>Admit a track</b><span>Tap to choose, or drop it here</span></label>
-    <label class="field">Patient name<input id="name" maxlength="34" placeholder="Track title"></label>
-    <label class="field">Artist<input id="artist" maxlength="34" placeholder="Who made it"></label>
-    <div class="row"><button id="play" disabled>Play scan</button><button id="png" disabled>Save image</button><button id="vid" disabled>Record 15s clip</button></div>
-    <p id="status" role="status">Your audio stays on this device. Nothing is uploaded.</p>
-    <details><summary>How to read the X-ray</summary>
-      <p>Top of the spine is the start of the song, bottom is the end. Left ribs are the left channel, right ribs the right.</p>
-      <p>Long teal ribs are bass, white ribs are mids, gold tips are highs. Red breaks mark clipping. The heart beats with the low end.</p>
-      <p>Loudness is integrated LUFS (BS.1770). Peak is sample peak, not true peak.</p>
-    </details>
-  </section>
-</main>
-<footer>Built by PixelProTech Solutions for Audio Hospital · audiohospital@tutamail.com</footer>
+<div id="app">
+  <header class="bar">
+    <div class="brand"><img src="icon-192.png" alt="" width="36" height="36"><div><b>Admission Card</b><small>Audio Hospital</small></div></div>
+    <div class="bar-actions">
+      <button id="install" class="chip" hidden>Install</button>
+      <button id="info" class="round" aria-label="About and help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+    </div>
+  </header>
+
+  <main id="stage"><canvas id="card" width="1080" height="1350" role="img" aria-label="X-ray card of your track"></canvas></main>
+
+  <aside class="side">
+    <p id="status" role="status" aria-live="polite">Tap the card or Admit to choose a track. Your audio stays on this device.</p>
+    <div id="label" hidden>
+      <label>Patient name<input id="name" maxlength="34" placeholder="Track title" autocomplete="off"></label>
+      <label>Artist<input id="artist" maxlength="34" placeholder="Who made it" autocomplete="off"></label>
+    </div>
+    <nav class="dock" aria-label="Actions">
+      <label class="act primary" id="admit"><input type="file" id="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a"><svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><span>Admit</span></label>
+      <button class="act" id="play" disabled><svg class="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></svg><svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg><span class="t">Play</span></button>
+      <button class="act" id="png" disabled><svg viewBox="0 0 24 24"><path d="M12 4v12M6 12l6 6 6-6M4 20h16"/></svg><span>Image</span></button>
+      <button class="act" id="vid" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" class="fill"/></svg><span>Clip</span></button>
+      <button class="act" id="edit" aria-expanded="false" aria-controls="label"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg><span>Label</span></button>
+    </nav>
+  </aside>
+</div>
+
+<dialog id="about">
+  <h2>Reading the X-ray</h2>
+  <p>The top of the spine is the start of the song, the bottom is the end. Left ribs are the left channel, right ribs the right.</p>
+  <p>Long teal ribs are bass, white ribs are mids, gold tips are highs. Red breaks mark clipping. The heart beats with the low end.</p>
+  <p>Loudness is integrated LUFS (BS.1770). Peak is sample peak, not true peak. Up to 12 minutes per track.</p>
+  <h2>Install</h2>
+  <p id="how-install">Use the Install button when it shows. Otherwise, Chrome: menu, then Cast, save and share, then Install page as app. iPhone: Share, then Add to Home Screen.</p>
+  <form method="dialog"><button class="chip">Close</button></form>
+  <small>Built by PixelProTech Solutions for Audio Hospital · audiohospital@tutamail.com</small>
+</dialog>
+
 <script src="analysis.js"></script>
 <script src="app.js"></script>
 </body>

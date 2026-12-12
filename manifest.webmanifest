@@ -1,2 +1,26 @@
-{"id":"audio-hospital-admission-card","name":"Audio Hospital Admission Card","short_name":"AH Card","description":"Your track, X-rayed.","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#04080b","theme_color":"#04080b",
-"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+  "id": "audio-hospital-admission-card",
+  "name": "Audio Hospital Admission Card",
+  "short_name": "AH Card",
+  "description": "Drop in a track and get a moving X-ray card of it. Runs on your device.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["music", "utilities"],
+  "background_color": "#04080b",
+  "theme_color": "#04080b",
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "shot-narrow.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "A track turned into an X-ray card" },
+    { "src": "shot-wide.png", "sizes": "1600x900", "type": "image/png", "form_factor": "wide", "label": "Admission Card on desktop" }
+  ]
+}

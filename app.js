@@ -56,6 +56,7 @@
   }
 
   function draw(pos) {
+    document.body.classList.toggle("empty", !data);
     if (!data) { empty(); return; }
     var playing = pos !== null, n = data.slices;
     var beat = data.env[Math.min(data.env.length - 1, Math.floor((playing ? pos : 0.37) * data.env.length))];
@@ -155,7 +156,7 @@
     clearTimeout(clipTimer);
     if (recorder && recorder.state !== "inactive") recorder.stop();
     if (src) { src.onended = null; try { src.stop(); } catch (e) {} src = null; }
-    $("play").textContent = "Play scan";
+    $("play").classList.remove("on"); $("play").querySelector(".t").textContent = "Play";
     draw(null);
   }
 
@@ -185,7 +186,7 @@
         ["play", "png"].forEach(function (i) { $(i).disabled = false; });
         $("vid").disabled = !(window.MediaRecorder && cv.captureStream);
         draw(null);
-        say("Scan complete. " + d.diagnosis.join(". ") + ".");
+        say("Scan complete. " + Math.round(d.duration) + " seconds, " + d.channels + (d.channels > 1 ? " channels." : " channel."));
       };
       var fail = function (m) { if (mine === job) say("Scan failed: " + m); };
       var w = new Worker("worker.js");
@@ -202,10 +203,12 @@
     src.connect(ac.destination); if (extra) src.connect(extra);
     src.onended = stop;
     startAt = ac.currentTime - offset; src.start(0, offset);
-    $("play").textContent = "Stop";
+    $("play").classList.add("on"); $("play").querySelector(".t").textContent = "Stop";
+    var last = 0;
     (function frame(mine) {
       if (src !== mine) return;
-      draw(Math.max(0, Math.min(1, (ac.currentTime - startAt) / buffer.duration)));
+      var now = performance.now();
+      if (now - last >= 33) { last = now; draw(Math.max(0, Math.min(1, (ac.currentTime - startAt) / buffer.duration))); }
       requestAnimationFrame(function () { frame(mine); });
     })(src);
   }
@@ -250,18 +253,40 @@
   }
 
   $("file").addEventListener("change", function (e) { admit(e.target.files[0]); e.target.value = ""; });
-  var drop = $("drop");
   ["dragenter", "dragover", "dragleave", "drop"].forEach(function (n) {
     window.addEventListener(n, function (e) {
       e.preventDefault();
-      drop.classList.toggle("over", n === "dragenter" || n === "dragover");
-      if (n === "drop") admit(e.dataTransfer.files[0]);
+      document.body.classList.toggle("over", n === "dragenter" || n === "dragover");
+      if (n === "drop" && e.dataTransfer.files.length) admit(e.dataTransfer.files[0]);
     });
   });
+  cv.addEventListener("click", function () { if (!data) $("file").click(); });
+  $("edit").onclick = function () {
+    var open = $("label").hidden;
+    $("label").hidden = !open; $("edit").setAttribute("aria-expanded", String(open));
+    if (open) $("name").focus();
+  };
+  $("info").onclick = function () { var d = $("about"); d.showModal ? d.showModal() : d.setAttribute("open", ""); };
+  $("about").addEventListener("click", function (e) { if (e.target === this) this.close(); });
+
+  /* install: use the browser's own prompt when it offers one */
+  var deferred = null, standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferred = e; if (!standalone) $("install").hidden = false;
+  });
+  window.addEventListener("appinstalled", function () { deferred = null; $("install").hidden = true; say("Installed. Open it from your home screen or app list."); });
+  $("install").onclick = function () {
+    if (!deferred) return;
+    deferred.prompt(); deferred.userChoice.then(function () { deferred = null; $("install").hidden = true; });
+  };
   $("play").onclick = function () { src ? stop() : play(0); };
   $("png").onclick = function () { stop(); cv.toBlob(function (b) { save(b, "png"); say("Image saved."); }, "image/png"); };
   $("vid").onclick = record;
   $("name").oninput = $("artist").oninput = function () { if (!src) draw(null); };
   draw(null);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      setInterval(function () { reg.update().catch(function () {}); }, 3600000);
+    }).catch(function () {});
+  }
 })();
