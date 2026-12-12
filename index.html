@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admission Card · Audio Hospital</title>
+<meta name="theme-color" content="#04080b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><img src="icon-192.png" alt="" width="44" height="44"><div><h1>Admission Card</h1><p>Audio Hospital · your track, X-rayed</p></div></header>
+<main>
+  <section id="stage"><canvas id="card" width="1080" height="1350" aria-label="X-ray card of your track"></canvas></section>
+  <section id="desk">
+    <label class="drop" id="drop"><input type="file" id="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a"><b>Admit a track</b><span>Tap to choose, or drop it here</span></label>
+    <label class="field">Patient name<input id="name" maxlength="34" placeholder="Track title"></label>
+    <label class="field">Artist<input id="artist" maxlength="34" placeholder="Who made it"></label>
+    <div class="row"><button id="play" disabled>Play scan</button><button id="png" disabled>Save image</button><button id="vid" disabled>Record 15s clip</button></div>
+    <p id="status" role="status">Your audio stays on this device. Nothing is uploaded.</p>
+    <details><summary>How to read the X-ray</summary>
+      <p>Top of the spine is the start of the song, bottom is the end. Left ribs are the left channel, right ribs the right.</p>
+      <p>Long teal ribs are bass, white ribs are mids, gold tips are highs. Red breaks mark clipping. The heart beats with the low end.</p>
+      <p>Loudness is integrated LUFS (BS.1770). Peak is sample peak, not true peak.</p>
+    </details>
+  </section>
+</main>
+<footer>Built by PixelProTech Solutions for Audio Hospital · audiohospital@tutamail.com</footer>
+<script src="analysis.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

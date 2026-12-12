@@ -1,0 +1,29 @@
+:root{--ink:#04080b;--film:#0a1a22;--teal:#5ff2e0;--gold:#e8b95a;--red:#ff5a36;--bone:#e8fbff}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(120% 70% at 50% 0,#0e2831,var(--ink) 62%) fixed,var(--ink);color:var(--bone);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;min-height:100vh;padding:16px}
+header,main,footer{max-width:980px;margin:0 auto}
+header{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+header img{border-radius:12px}
+h1{font:italic 400 28px/1.1 Georgia,"Times New Roman",serif;color:var(--gold)}
+header p{font-size:12px;opacity:.65}
+main{display:grid;gap:20px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+@media(max-width:760px){main{grid-template-columns:1fr}#desk{order:-1}}
+canvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 0 0 1px #1d4650,0 30px 80px -30px #2de8d655}
+#desk{display:grid;gap:14px}
+.drop{display:grid;place-items:center;gap:4px;padding:28px 16px;border:1px dashed #2f6b76;border-radius:50% / 22%;cursor:pointer;position:relative;text-align:center}
+.drop b{color:var(--red);font:italic 400 26px Georgia,serif}
+.drop span{font-size:12px;opacity:.7}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop:hover,.drop:focus-within,.drop.over{border-color:var(--teal);background:#5ff2e014}
+.field{display:grid;gap:4px;font-size:12px;color:var(--gold)}
+.field input{background:#081218;border:0;border-bottom:1px solid #2f6b76;color:var(--bone);font:16px ui-monospace,Menlo,monospace;padding:9px 2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{flex:1 1 130px;font:inherit;background:transparent;color:var(--teal);border:1px solid var(--teal);border-radius:99px;padding:11px;cursor:pointer}
+button:hover:enabled{background:var(--teal);color:var(--ink)}
+button:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#status{font-size:13px;opacity:.85;min-height:3em}
+details{font-size:13px;border-top:1px solid #1d4650;padding-top:10px}
+details p{margin-top:8px;opacity:.75}
+summary{cursor:pointer;color:var(--gold)}
+footer{font-size:11px;opacity:.5;margin-top:28px;text-align:center;overflow-wrap:anywhere}
